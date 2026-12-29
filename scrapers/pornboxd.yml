@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../validator/scraper.schema.json
+name: pornboxd
+
+sceneByURL:
+  - action: scrapeJson
+    url:
+      - pornboxd.com/videos/
+    queryURL: "{url}"
+    queryURLReplace: &apiAddress
+      url:
+        - regex: ^https?://(?:www\.)?pornboxd\.com/((?:videos|actors)/[^?#]+?)/?(?:[?#].*)?$
+          with: https://pornboxd.com/api/v1/stash/$1
+    scraper: sceneScraper
+
+sceneByName:
+  action: scrapeJson
+  queryURL: https://pornboxd.com/api/v1/stash/videos?q={}
+  scraper: sceneSearch
+
+sceneByQueryFragment:
+  action: scrapeJson
+  queryURL: "{url}"
+  queryURLReplace: *apiAddress
+  scraper: sceneScraper
+
+performerByURL:
+  - action: scrapeJson
+    url:
+      - pornboxd.com/actors/
+    queryURL: "{url}"
+    queryURLReplace: *apiAddress
+    scraper: performerScraper
+
+performerByName:
+  action: scrapeJson
+  queryURL: https://pornboxd.com/api/v1/stash/actors?q={}
+  scraper: performerSearch
+
+jsonScrapers:
+  sceneSearch:
+    scene:
+      Title: data.#.title
+      URLs: data.#.url
+      Date: data.#.date
+      Image: data.#.image
+      Studio:
+        Name: data.#.studio.name
+
+  sceneScraper:
+    scene:
+      Title: data.title
+      URLs: data.url
+      Date: data.date
+      Code: data.code
+      Details: data.details
+      Director: data.director
+      Image: data.image
+      Studio:
+        Name: data.studio.name
+        URLs: data.studio.url
+      Performers:
+        Name: data.performers
+      Tags:
+        Name: data.tags
+
+  performerSearch:
+    performer:
+      Name: data.#.name
+      URLs: data.#.url
+
+  performerScraper:
+    performer:
+      Name: data.name
+      URLs: data.url
+      Gender: data.gender
+      Birthdate: data.birthdate
+      Country: data.country
+      Ethnicity: data.ethnicity
+      HairColor: data.hair_color
+      EyeColor: data.eye_color
+      Height: data.height
+      Weight: data.weight
+      Measurements: data.measurements
+      Aliases: data.aliases
+      Images: data.image
+# Last Updated December 29, 2026
