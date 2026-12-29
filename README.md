@@ -11,6 +11,8 @@ With it, Stash can:
 
 It is free, and you don't need an account.
 
+[Our page about this Stash scraper](https://pornboxd.com/tools/stash-app-vr-scraper) has the install steps with copy buttons, answers to questions and the list of what we want to add next.
+
 ## Install
 
 1. In Stash, open **Settings**, then **Metadata Providers**.
